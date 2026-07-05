@@ -28,34 +28,6 @@ export default function Dashboard() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
 
-  const handlePlayVibe = useCallback((vibeName: string) => {
-    const query = vibeName.toLowerCase();
-    
-    // Check if it matches an artist, title, or genre
-    let filtered = musicCatalog.filter(track => 
-      track.title.toLowerCase().includes(query) || 
-      track.artist.toLowerCase().includes(query) || 
-      track.genre.toLowerCase().includes(query)
-    );
-    
-    // Fallback logic
-    if (filtered.length === 0) {
-      if (query.includes("lofi") || query.includes("chill")) {
-        filtered = musicCatalog.filter(track => track.genre === "Low Energy" || track.genre === "Indie");
-      } else if (query.includes("energy") || query.includes("focus")) {
-        filtered = musicCatalog.filter(track => track.genre === "High Energy" || track.genre === "Focus");
-      } else {
-        filtered = musicCatalog.filter(track => track.genre === "Mainstream Pop");
-      }
-    }
-
-    if (filtered.length > 0) {
-      setCurrentQueue(filtered);
-      setCurrentIndex(0);
-      setCurrentTime(0);
-      setIsPlaying(true);
-    }
-  }, []);
 
   const handlePlaySongDirectly = useCallback((song: Song) => {
     const track = musicCatalog.find(t => t.id === song.id);
@@ -180,7 +152,6 @@ export default function Dashboard() {
         <main className="relative flex-1 min-h-0 overflow-hidden">
           {activeTab === "home" ? (
             <HomeView
-              onPlayVibe={handlePlayVibe}
               onPlaySongDirectly={handlePlaySongDirectly}
               discoveryLevel={discoveryLevel}
               onDiscoveryLevelChange={setDiscoveryLevel}

@@ -6,7 +6,6 @@ import { musicCatalog } from "@/data/musicCatalog";
 import { CatalogTrack, catalogTrackToSong } from "@/utils/catalogMapper";
 
 interface HomeViewProps {
-  onPlayVibe: (vibeName: string) => void;
   onPlaySongDirectly: (song: Song) => void;
   discoveryLevel: number;
   onDiscoveryLevelChange: (level: number) => void;
@@ -14,7 +13,6 @@ interface HomeViewProps {
 }
 
 export default function HomeView({
-  onPlayVibe,
   onPlaySongDirectly,
   discoveryLevel,
   onDiscoveryLevelChange,

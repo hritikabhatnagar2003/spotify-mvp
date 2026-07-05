@@ -96,7 +96,7 @@ export default function Sidebar({ activeTab, onTabChange }: SidebarProps) {
           </button>
         </div>
         <ul className="scrollbar-thin flex-1 space-y-0.5 overflow-y-auto pb-4">
-          {playlists.map(({ id, name, active, gradient }) => {
+          {playlists.map(({ id, name, gradient }) => {
             const isTabActive = activeTab === id;
             return (
               <li key={id}>

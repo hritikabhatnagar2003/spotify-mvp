@@ -222,10 +222,3 @@ function ClockIcon({ className }: { className?: string }) {
   );
 }
 
-function CodeIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
-      <path d="M8.5 7.5 4 12l4.5 4.5 1.06-1.06L6.12 12l3.44-3.44L8.5 7.5zm7 0L12 12l3.5 4.5 1.06-1.06L17.88 12l-3.44-3.44L15.5 7.5z" />
-    </svg>
-  );
-}
