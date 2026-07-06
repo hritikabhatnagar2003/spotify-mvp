@@ -1,4 +1,4 @@
-# Spotify MVP — Auralis AI Vibe Studio
+# Spotify MVP — AI Vibe Studio
 
 A premium, interactive AI-powered music recommendation prototype integrated with Spotify's core UI design system. Built with Next.js, Tailwind CSS, TypeScript, and Google Gemini.
 
